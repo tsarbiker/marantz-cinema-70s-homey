@@ -1,5 +1,8 @@
 {
   "1.0.0": {
     "en": "First release: control power, volume, inputs and sound settings, see what is playing, play TIDAL playlists and add the Now Playing widget to your dashboard."
+  },
+  "1.1.0": {
+    "en": "Easier pairing: only Cinema 70s receivers are listed, with a clear message when the receiver is already added."
   }
 }
