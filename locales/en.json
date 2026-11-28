@@ -6,7 +6,8 @@
   "device": {
     "offline": "No connection to the receiver",
     "heos_offline": "No connection to HEOS on the receiver",
-    "tidal_not_linked": "TIDAL is not signed in on the receiver. Sign in to TIDAL in the HEOS app first."
+    "tidal_not_linked": "TIDAL is not signed in on the receiver. Sign in to TIDAL in the HEOS app first.",
+    "heos_only": "Next and previous only work for HEOS music, not for __input__."
   },
   "control": {
     "invalid_volume": "Volume must be between -80 and +18 dB."

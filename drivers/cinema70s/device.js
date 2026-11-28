@@ -12,6 +12,11 @@ const DB_OFFSET = 80; // absolute 80 = 0 dB on the receiver display
 const MIN_DB = -80;
 const onOff = (v) => (v ? 'ON' : 'OFF');
 const TIDAL_SID = 10; // HEOS music source id for TIDAL
+const HEOS_INPUTS = new Set(['NET']); // inputs whose playback HEOS knows about
+const RECEIVER_ART = '/assets/receiver_art.png'; // cover shown for TV, Blu-ray, … inputs
+const SD_LABELS = {
+  EARC: 'eARC', ARC: 'ARC', HDMI: 'HDMI', DIGITAL: 'Digital', ANALOG: 'Analog', AUTO: null, NO: null,
+};
 
 /** Settings that map 1:1 to a capability: command to send, and how to read the receiver's reply. */
 const SETTINGS = {
@@ -38,7 +43,7 @@ const SETTINGS = {
 const QUERIES = [
   'ZM?', 'MV?', 'MU?', 'SI?', 'MS?', 'PSDYNEQ ?', 'PSDYNVOL ?', 'PSMULTEQ: ?', 'PSCINEMA EQ. ?', 'PSLOM ?',
   'PSTONE CTRL ?', 'PSBAS ?', 'PSTRE ?', 'PSDRC ?', 'PSDELAY ?', 'SLP?', 'DIM ?', 'ECO?', 'STBY?',
-  'VSAUDIO ?', 'TMAN?', 'SSFUN ?', 'SSSOD ?',
+  'VSAUDIO ?', 'TMAN?', 'SSFUN ?', 'SSSOD ?', 'SSINFAISFSV ?', 'SD?',
 ];
 
 const REPEAT_TO_HOMEY = { off: 'none', on_one: 'track', on_all: 'playlist' };
@@ -55,7 +60,8 @@ class Cinema70sDevice extends Homey.Device {
     this._ssfun = null;
     this._sssod = null;
     this._tuner = {};
-    this._nowPlaying = {};
+    this._heosMedia = {};
+    this._signal = {};
 
     await this._migrate();
 
@@ -75,9 +81,9 @@ class Cinema70sDevice extends Homey.Device {
       this.registerCapabilityListener(cap, (value) => this.sendCommand(def.cmd(value)));
     }
 
-    this.registerCapabilityListener('speaker_playing', (play) => this.heosPlayer('player/set_play_state', { state: play ? 'play' : 'pause' }));
-    this.registerCapabilityListener('speaker_next', () => this.heosPlayer('player/play_next'));
-    this.registerCapabilityListener('speaker_prev', () => this.heosPlayer('player/play_previous'));
+    this.registerCapabilityListener('speaker_playing', (play) => this._mediaPlay(play));
+    this.registerCapabilityListener('speaker_next', () => this._mediaSkip('player/play_next'));
+    this.registerCapabilityListener('speaker_prev', () => this._mediaSkip('player/play_previous'));
     this.registerCapabilityListener('speaker_shuffle', (on) => this.heosPlayer('player/set_play_mode', { shuffle: on ? 'on' : 'off' }));
     this.registerCapabilityListener('speaker_repeat', (mode) => this.heosPlayer('player/set_play_mode', { repeat: REPEAT_TO_HEOS[mode] || 'off' }));
 
@@ -137,14 +143,26 @@ class Cinema70sDevice extends Homey.Device {
 
   _handleLine(line) {
     let m;
-    if (line === 'ZMON' || line === 'ZMOFF') return this._set('onoff', line === 'ZMON');
-    if (line === 'PWSTANDBY') return this._set('onoff', false);
+    if (line === 'ZMON' || line === 'ZMOFF' || line === 'PWSTANDBY') {
+      this._set('onoff', line === 'ZMON');
+      return this.homey.setTimeout(() => this._renderMedia(), 0);
+    }
     if (line.startsWith('MVMAX')) return undefined;
     if ((m = /^MV(\d{2,3})$/.exec(line))) return this._onVolume(MarantzConnection.wireToVolume(m[1]));
-    if (line === 'MUON' || line === 'MUOFF') return this._set('volume_mute', line === 'MUON');
+    if (line === 'MUON' || line === 'MUOFF') {
+      this._set('volume_mute', line === 'MUON');
+      return this.homey.setTimeout(() => this._renderMedia(), 0);
+    }
     if ((m = /^SI(.+)$/.exec(line))) return this._onInput(normalizeInput(m[1]));
     if ((m = /^MS(.+)$/.exec(line))) return /^MS(SMART|QUICK)/.test(line) ? undefined : this._onSurround(m[1].trim());
-    if ((m = /^SYSDA\s*(.*)$/.exec(line))) return this._set('audio_signal', m[1].trim() || '-');
+    if ((m = /^SYSDA\s*(.*)$/.exec(line))) {
+      this._signal.da = m[1].trim();
+      this._set('audio_signal', this._signal.da || '-');
+      return this._renderMedia();
+    }
+    if ((m = /^SYSMI\s*(.*)$/.exec(line))) return this._setSignal('mi', m[1].trim());
+    if ((m = /^SSINFAISFSV\s*(.*)$/.exec(line))) return this._setSignal('fs', m[1].trim());
+    if ((m = /^SD(EARC|ARC|HDMI|DIGITAL|ANALOG|AUTO|NO)$/.exec(line))) return this._setSignal('sd', m[1]);
     if ((m = /^SSFUN(.*)$/.exec(line))) return this._onInputName(m[1]);
     if ((m = /^SSSOD(.*)$/.exec(line))) return this._onInputUse(m[1]);
     if ((m = /^TMAN(FM|AM)$/.exec(line))) return this._onTuner({ band: m[1] });
@@ -155,6 +173,12 @@ class Cinema70sDevice extends Homey.Device {
       if (def.re && (m = def.re.exec(line))) return this._set(cap, def.parse(m));
     }
     return undefined;
+  }
+
+  _setSignal(key, value) {
+    if (this._signal[key] === value) return;
+    this._signal[key] = value;
+    this._renderMedia();
   }
 
   _set(cap, value) {
@@ -185,7 +209,9 @@ class Cinema70sDevice extends Homey.Device {
     if (code !== this._input) {
       this._input = code;
       this._triggers.input.trigger(this, { input: this.inputName(code) }).catch(this.error);
+      this._scheduleSignalQuery();
     }
+    this._renderMedia();
   }
 
   _onSurround(mode) {
@@ -195,6 +221,7 @@ class Cinema70sDevice extends Homey.Device {
     if (mode !== this._surround) {
       this._surround = mode;
       this._triggers.surround.trigger(this, { mode }).catch(this.error);
+      this._scheduleSignalQuery();
     }
   }
 
@@ -247,6 +274,7 @@ class Cinema70sDevice extends Homey.Device {
     const key = JSON.stringify(values);
     if (key === this._appliedInputs) return;
     this._appliedInputs = key;
+    this._renderMedia();
     this.setCapabilityOptions('input_source', { values })
       .catch((err) => this.log('Could not rename inputs in the picker:', err.message));
   }
@@ -261,20 +289,34 @@ class Cinema70sDevice extends Homey.Device {
     this._set('tuner_station', `${band} ${f}${p}`);
   }
 
-  // ---------------------------------------------------------------- HEOS media
+  // ---------------------------------------------------------------- media (first tab)
+  //
+  // HEOS only knows about streamed music (input "HEOS Music": TIDAL, AirPlay, Spotify…). On the other
+  // inputs it is idle and still reports the last song, so there the tab shows the input, the incoming
+  // audio format and the sound mode instead, and play/pause mutes the receiver.
+
+  _isHeosInput() {
+    return !this._input || HEOS_INPUTS.has(this._input);
+  }
 
   _handleHeosEvent(name, params) {
     if (params.pid !== undefined && String(params.pid) !== String(this.heos.pid)) return;
-    if (name === 'player_state_changed') this._set('speaker_playing', params.state === 'play');
-    else if (name === 'player_now_playing_changed') this._refreshNowPlaying().catch(this.error);
-    else if (name === 'repeat_mode_changed') this._set('speaker_repeat', REPEAT_TO_HOMEY[params.repeat] || 'none');
-    else if (name === 'shuffle_mode_changed') this._set('speaker_shuffle', params.shuffle === 'on');
+    if (name === 'player_state_changed') {
+      this._heosMedia.playing = params.state === 'play';
+      this._renderMedia();
+    } else if (name === 'player_now_playing_changed') {
+      this._refreshNowPlaying().catch(this.error);
+    } else if (name === 'repeat_mode_changed') {
+      this._set('speaker_repeat', REPEAT_TO_HOMEY[params.repeat] || 'none');
+    } else if (name === 'shuffle_mode_changed') {
+      this._set('speaker_shuffle', params.shuffle === 'on');
+    }
   }
 
   async _refreshMedia() {
     try {
       const state = await this.heos.player('player/get_play_state');
-      this._set('speaker_playing', state.params.state === 'play');
+      this._heosMedia.playing = state.params.state === 'play';
       const mode = await this.heos.player('player/get_play_mode');
       this._set('speaker_repeat', REPEAT_TO_HOMEY[mode.params.repeat] || 'none');
       this._set('speaker_shuffle', mode.params.shuffle === 'on');
@@ -286,21 +328,66 @@ class Cinema70sDevice extends Homey.Device {
 
   async _refreshNowPlaying() {
     const { payload = {} } = await this.heos.player('player/get_now_playing_media');
-    const track = payload.song || payload.station || '';
-    const artist = payload.artist || '';
-    const album = payload.album || '';
-    this._set('speaker_track', track);
-    this._set('speaker_artist', artist);
-    this._set('speaker_album', album);
-    if (payload.image_url !== this._artUrl) {
-      this._artUrl = payload.image_url || null;
-      this._updateAlbumArt(this._artUrl).catch((err) => this.log('Album art update failed:', err.message));
-    }
+    Object.assign(this._heosMedia, {
+      track: payload.song || payload.station || '',
+      artist: payload.artist || '',
+      album: payload.album || '',
+      art: payload.image_url || null,
+    });
+    this._renderMedia();
+    const { track, artist, album } = this._heosMedia;
     const key = `${track}|${artist}|${album}`;
-    if (track && key !== this._nowPlayingKey) {
+    if (track && this._isHeosInput() && key !== this._nowPlayingKey) {
       this._nowPlayingKey = key;
       this._triggers.nowPlaying.trigger(this, { track, artist, album }).catch(this.error);
     }
+  }
+
+  /** Incoming audio for non-HEOS inputs, e.g. "PCM · 48 kHz · eARC". */
+  _signalText() {
+    const { da, fs, sd } = this._signal;
+    const rate = fs && /^[\d.]+K$/i.test(fs) ? `${fs.slice(0, -1)} kHz` : null;
+    return [da, rate, SD_LABELS[sd] || null].filter(Boolean).join(' · ');
+  }
+
+  _renderMedia() {
+    if (!this._heosMedia) return;
+    if (this._isHeosInput()) {
+      const m = this._heosMedia;
+      this._set('speaker_playing', m.playing === true);
+      this._set('speaker_track', m.track || '');
+      this._set('speaker_artist', m.artist || '');
+      this._set('speaker_album', m.album || '');
+      this._showArt(m.art);
+    } else {
+      const on = this.getCapabilityValue('onoff') === true;
+      this._set('speaker_playing', on && this.getCapabilityValue('volume_mute') !== true);
+      this._set('speaker_track', this.inputName(this._input));
+      this._set('speaker_artist', on ? this._signalText() : '');
+      this._set('speaker_album', on ? (this._signal.mi || this._surround || '') : '');
+      this._showArt(RECEIVER_ART);
+    }
+  }
+
+  _scheduleSignalQuery() {
+    this.homey.clearTimeout(this._signalTimer);
+    this._signalTimer = this.homey.setTimeout(() => {
+      for (const q of ['SSINFAISFSV ?', 'SD?']) this.conn?.send(q).catch(() => {});
+    }, 2000);
+  }
+
+  async _mediaPlay(play) {
+    if (this._isHeosInput()) {
+      await this.heosPlayer('player/set_play_state', { state: play ? 'play' : 'pause' });
+      return;
+    }
+    if (play && this.getCapabilityValue('onoff') !== true) await this.sendCommand('ZMON');
+    await this.sendCommand(play ? 'MUOFF' : 'MUON');
+  }
+
+  async _mediaSkip(command) {
+    if (!this._isHeosInput()) throw new Error(this.homey.__('device.heos_only', { input: this.inputName(this._input) }));
+    await this.heosPlayer(command);
   }
 
   async _initAlbumArt() {
@@ -317,8 +404,20 @@ class Cinema70sDevice extends Homey.Device {
    * https URL, which Homey fetches and caches itself; covers on the local network (a HEOS music server)
    * have no https, so the app streams those.
    */
+  _showArt(url) {
+    const key = url || null;
+    if (key === this._artKey) return;
+    this._artKey = key;
+    this._updateAlbumArt(key).catch((err) => this.log('Album art update failed:', err.message));
+  }
+
   async _updateAlbumArt(url) {
     if (!this._art) return;
+    if (url === RECEIVER_ART) {
+      this._art.setPath(RECEIVER_ART);
+      await this._art.update();
+      return;
+    }
     const local = !url || /^https?:\/\/(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url);
     if (!url) {
       try {

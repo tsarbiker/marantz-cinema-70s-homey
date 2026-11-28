@@ -47,6 +47,7 @@ def driver_images(front_path):
     side = int(unit.width / 0.88)
     canvas = Image.new("RGBA", (side, side), (255, 255, 255, 255))
     canvas.alpha_composite(unit, ((side - unit.width) // 2, (side - unit.height) // 2))
+    save(canvas, os.path.join(ROOT, "assets", "receiver_art.png"), (500, 500))  # cover for TV/HDMI inputs
     for drv in DRIVERS:
         for name, s in {"small": 75, "large": 500, "xlarge": 1000}.items():
             save(canvas, os.path.join(ROOT, "drivers", drv, "assets", "images", f"{name}.png"), (s, s))
