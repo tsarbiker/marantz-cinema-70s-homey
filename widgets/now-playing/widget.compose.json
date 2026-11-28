@@ -1,0 +1,27 @@
+{
+  "name": { "en": "Marantz Now Playing" },
+  "height": 300,
+  "transparent": true,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": { "en": "Receiver" }
+    },
+    {
+      "id": "layout",
+      "type": "dropdown",
+      "title": { "en": "Size" },
+      "value": "large",
+      "values": [
+        { "id": "large", "title": { "en": "Large: cover, controls, volume and input" } },
+        { "id": "medium", "title": { "en": "Medium: cover, controls and volume" } },
+        { "id": "compact", "title": { "en": "Compact: one row" } }
+      ]
+    }
+  ],
+  "api": {
+    "getState": { "method": "GET", "path": "/state" },
+    "command": { "method": "POST", "path": "/command" }
+  }
+}

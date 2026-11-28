@@ -183,7 +183,66 @@ class Cinema70sDevice extends Homey.Device {
 
   _set(cap, value) {
     if (!this.hasCapability(cap)) return;
-    if (this.getCapabilityValue(cap) !== value) this.setCapabilityValue(cap, value).catch(this.error);
+    if (this.getCapabilityValue(cap) === value) return;
+    this.setCapabilityValue(cap, value)
+      .then(() => this._pushWidget())
+      .catch(this.error);
+  }
+
+  // ---------------------------------------------------------------- dashboard widget
+
+  /** Everything the "Now playing" widget shows. */
+  getWidgetState() {
+    const heos = this._isHeosInput();
+    const cap = (id) => this.getCapabilityValue(id);
+    let art = null;
+    if (!heos) art = 'receiver';
+    else if (this._heosMedia && this._heosMedia.art && !/^https?:\/\/(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(this._heosMedia.art)) {
+      art = this._heosMedia.art.replace(/^http:/, 'https:');
+    }
+    return {
+      id: this.getData().id,
+      name: this.getName(),
+      available: this.getAvailable(),
+      on: cap('onoff') === true,
+      muted: cap('volume_mute') === true,
+      volume: cap('volume_set'),
+      volumeDb: cap('volume_db'),
+      playing: cap('speaker_playing') === true,
+      heos,
+      track: cap('speaker_track') || '',
+      artist: cap('speaker_artist') || '',
+      album: cap('speaker_album') || '',
+      art,
+      input: this._input || null,
+      inputs: this.inputList(),
+    };
+  }
+
+  /** Push the state to open widgets (debounced: several capabilities often change together). */
+  _pushWidget() {
+    this.homey.clearTimeout(this._widgetTimer);
+    this._widgetTimer = this.homey.setTimeout(() => {
+      this.homey.api.realtime('state', this.getWidgetState());
+    }, 150);
+  }
+
+  /** Commands from the widget go through the normal capability listeners. */
+  async widgetCommand(action, value) {
+    const run = (capId, v) => this.triggerCapabilityListener(capId, v);
+    switch (action) {
+      case 'power': return run('onoff', Boolean(value));
+      case 'volume': return run('volume_set', Math.max(0, Math.min(1, Number(value))));
+      case 'volume_up': return run('volume_up', true);
+      case 'volume_down': return run('volume_down', true);
+      case 'mute': return run('volume_mute', Boolean(value));
+      case 'play': return run('speaker_playing', true);
+      case 'pause': return run('speaker_playing', false);
+      case 'next': return run('speaker_next', true);
+      case 'prev': return run('speaker_prev', true);
+      case 'input': return run('input_source', String(value));
+      default: throw new Error(`Unknown action ${action}`);
+    }
   }
 
   _maxDb() {
