@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "Cinema 70s (main zone)"
+    "en": "Main zone"
   },
   "class": "speaker",
   "capabilities": [
@@ -78,7 +78,7 @@
           },
           "value": "",
           "hint": {
-            "en": "Give the receiver a fixed IP address in your router so Homey can always find it."
+            "en": "Homey finds the receiver on your network and updates this when it gets a new address."
           }
         }
       ]

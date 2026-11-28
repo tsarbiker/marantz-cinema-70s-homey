@@ -1,7 +1,7 @@
 {
   "pair": {
     "invalid_ip": "Please enter a valid IP address, for example 192.168.1.50.",
-    "connect_failed": "Could not reach a Marantz receiver at __ip__ (__message__). Check the IP address and that Network Control is set to Always On on the receiver."
+    "connect_failed": "Could not reach a Marantz receiver at __ip__ (__message__). Check the IP address and that Network Control on the receiver is set to Always On."
   },
   "device": {
     "offline": "No connection to the receiver",
@@ -14,6 +14,6 @@
   },
   "tidal": {
     "created": "Created by me",
-    "favorited": "Favourited"
+    "favorited": "Favorited"
   }
 }

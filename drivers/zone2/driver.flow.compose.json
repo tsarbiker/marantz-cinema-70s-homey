@@ -4,10 +4,10 @@
     {
       "id": "zone2_set_input",
       "title": {
-        "en": "Switch zone 2 input"
+        "en": "Switch Zone 2 input"
       },
       "titleFormatted": {
-        "en": "Switch zone 2 input to [[input]]"
+        "en": "Switch Zone 2 input to [[input]]"
       },
       "args": [
         {
@@ -99,10 +99,10 @@
     {
       "id": "zone2_set_volume_db",
       "title": {
-        "en": "Set zone 2 volume in dB"
+        "en": "Set Zone 2 volume in dB"
       },
       "titleFormatted": {
-        "en": "Set zone 2 volume to [[volume]] dB"
+        "en": "Set Zone 2 volume to [[volume]] dB"
       },
       "args": [
         {

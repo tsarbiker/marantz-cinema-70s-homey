@@ -11,7 +11,7 @@
     "en": "Marantz Cinema 70s"
   },
   "description": {
-    "en": "Control your home cinema receiver from Homey"
+    "en": "Cinema sound that follows your day"
   },
   "category": [
     "music"
@@ -1107,10 +1107,10 @@
       {
         "id": "play_favourite",
         "title": {
-          "en": "Play HEOS favourite"
+          "en": "Play HEOS favorite"
         },
         "titleFormatted": {
-          "en": "Play HEOS favourite [[favourite]]"
+          "en": "Play HEOS favorite [[favourite]]"
         },
         "args": [
           {
@@ -1122,7 +1122,7 @@
             "type": "autocomplete",
             "name": "favourite",
             "placeholder": {
-              "en": "Favourite"
+              "en": "Favorite"
             }
           }
         ]
@@ -1133,10 +1133,10 @@
           "en": "Play TIDAL playlist"
         },
         "titleFormatted": {
-          "en": "Play TIDAL playlist [[playlist]] ([[mode]], shuffle [[shuffle]])"
+          "en": "Play TIDAL playlist [[playlist]], [[mode]], shuffle [[shuffle]]"
         },
         "hint": {
-          "en": "Plays one of your TIDAL playlists (created by you or favourited) through HEOS on the receiver. TIDAL must be signed in in the HEOS app."
+          "en": "Plays one of your TIDAL playlists, created by you or favorited, through HEOS on the receiver. Sign in to TIDAL in the HEOS app first."
         },
         "args": [
           {
@@ -1262,10 +1262,10 @@
       {
         "id": "zone2_set_input",
         "title": {
-          "en": "Switch zone 2 input"
+          "en": "Switch Zone 2 input"
         },
         "titleFormatted": {
-          "en": "Switch zone 2 input to [[input]]"
+          "en": "Switch Zone 2 input to [[input]]"
         },
         "args": [
           {
@@ -1362,10 +1362,10 @@
       {
         "id": "zone2_set_volume_db",
         "title": {
-          "en": "Set zone 2 volume in dB"
+          "en": "Set Zone 2 volume in dB"
         },
         "titleFormatted": {
-          "en": "Set zone 2 volume to [[volume]] dB"
+          "en": "Set Zone 2 volume to [[volume]] dB"
         },
         "args": [
           {
@@ -1390,7 +1390,7 @@
   "drivers": [
     {
       "name": {
-        "en": "Cinema 70s (main zone)"
+        "en": "Main zone"
       },
       "class": "speaker",
       "capabilities": [
@@ -1468,7 +1468,7 @@
               },
               "value": "",
               "hint": {
-                "en": "Give the receiver a fixed IP address in your router so Homey can always find it."
+                "en": "Homey finds the receiver on your network and updates this when it gets a new address."
               }
             }
           ]
@@ -1517,7 +1517,7 @@
     },
     {
       "name": {
-        "en": "Cinema 70s (zone 2)"
+        "en": "Zone 2"
       },
       "class": "speaker",
       "capabilities": [
@@ -1584,7 +1584,7 @@
                 "en": "dB"
               },
               "hint": {
-                "en": "Homey and Flows never set the zone 2 volume above this level."
+                "en": "Homey and Flows never set the Zone 2 volume above this level."
               }
             },
             {

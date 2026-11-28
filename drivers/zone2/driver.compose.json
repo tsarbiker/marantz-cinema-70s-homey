@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "Cinema 70s (zone 2)"
+    "en": "Zone 2"
   },
   "class": "speaker",
   "capabilities": [
@@ -67,7 +67,7 @@
             "en": "dB"
           },
           "hint": {
-            "en": "Homey and Flows never set the zone 2 volume above this level."
+            "en": "Homey and Flows never set the Zone 2 volume above this level."
           }
         },
         {

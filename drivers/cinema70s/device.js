@@ -517,7 +517,7 @@ class Cinema70sDevice extends Homey.Device {
     await this.heosPlayer('browse/play_preset', { preset });
   }
 
-  /** The user's TIDAL playlists (own and favourited) as seen by HEOS, cached for a minute. */
+  /** The user's TIDAL playlists (own and favorited) as seen by HEOS, cached for a minute. */
   async tidalPlaylists() {
     if (this._tidalCache && Date.now() - this._tidalCache.at < 60 * 1000) return this._tidalCache.items;
     if (!this.heos || !this.heos.online) throw new Error(this.homey.__('device.heos_offline'));

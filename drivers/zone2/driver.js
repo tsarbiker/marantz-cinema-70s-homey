@@ -15,7 +15,7 @@ class Zone2Driver extends Homey.Driver {
     registerPairing(this, session, ({
       host, id, did, name,
     }) => ({
-      name: `${name} zone 2`,
+      name: `${name} Zone 2`,
       data: { id: `${id}-zone2` },
       store: { did },
       settings: { ip: host },

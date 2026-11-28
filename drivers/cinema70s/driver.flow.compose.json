@@ -927,17 +927,17 @@
     {
       "id": "play_favourite",
       "title": {
-        "en": "Play HEOS favourite"
+        "en": "Play HEOS favorite"
       },
       "titleFormatted": {
-        "en": "Play HEOS favourite [[favourite]]"
+        "en": "Play HEOS favorite [[favourite]]"
       },
       "args": [
         {
           "type": "autocomplete",
           "name": "favourite",
           "placeholder": {
-            "en": "Favourite"
+            "en": "Favorite"
           }
         }
       ]
@@ -948,10 +948,10 @@
         "en": "Play TIDAL playlist"
       },
       "titleFormatted": {
-        "en": "Play TIDAL playlist [[playlist]] ([[mode]], shuffle [[shuffle]])"
+        "en": "Play TIDAL playlist [[playlist]], [[mode]], shuffle [[shuffle]]"
       },
       "hint": {
-        "en": "Plays one of your TIDAL playlists (created by you or favourited) through HEOS on the receiver. TIDAL must be signed in in the HEOS app."
+        "en": "Plays one of your TIDAL playlists, created by you or favorited, through HEOS on the receiver. Sign in to TIDAL in the HEOS app first."
       },
       "args": [
         {
