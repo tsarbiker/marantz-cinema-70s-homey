@@ -1,10 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
-  <!-- AV receiver front: chassis, round centre display, two knobs, feet -->
-  <rect x="80" y="300" width="800" height="340" rx="28" fill="none" stroke="#000" stroke-width="40"/>
-  <circle cx="480" cy="470" r="104" fill="none" stroke="#000" stroke-width="36"/>
-  <path d="M430 470 H530" stroke="#000" stroke-width="26" stroke-linecap="round"/>
-  <circle cx="230" cy="470" r="62" fill="#000"/>
-  <circle cx="730" cy="470" r="62" fill="#000"/>
-  <rect x="150" y="660" width="90" height="34" rx="10" fill="#000"/>
-  <rect x="720" y="660" width="90" height="34" rx="10" fill="#000"/>
+  <!-- Marantz CINEMA 70s, front: side wings, two knobs, round centre display, button row, feet -->
+  <rect x="36" y="356" width="888" height="226" rx="22" fill="none" stroke="#000" stroke-width="24"/>
+  <path d="M176 356 V582 M784 356 V582" stroke="#000" stroke-width="16"/>
+  <!-- left wing: power button; right wing: headphone jack -->
+  <circle cx="106" cy="468" r="24" fill="none" stroke="#000" stroke-width="12"/>
+  <path d="M106 454 V470" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="854" cy="468" r="22" fill="none" stroke="#000" stroke-width="12"/>
+  <circle cx="854" cy="468" r="7" fill="#000"/>
+  <!-- input and volume knobs -->
+  <circle cx="272" cy="452" r="60" fill="#000"/>
+  <circle cx="688" cy="452" r="60" fill="#000"/>
+  <!-- round centre display -->
+  <circle cx="480" cy="452" r="58" fill="none" stroke="#000" stroke-width="18"/>
+  <path d="M452 446 H508 M462 466 H498" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+  <!-- button row -->
+  <g fill="#000">
+    <circle cx="352" cy="542" r="10"/><circle cx="388" cy="542" r="10"/><circle cx="424" cy="542" r="10"/>
+    <circle cx="536" cy="542" r="10"/><circle cx="572" cy="542" r="10"/><circle cx="608" cy="542" r="10"/>
+  </g>
+  <!-- feet -->
+  <rect x="120" y="582" width="110" height="30" rx="8" fill="#000"/>
+  <rect x="730" y="582" width="110" height="30" rx="8" fill="#000"/>
 </svg>

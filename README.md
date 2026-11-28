@@ -43,7 +43,7 @@ The Cinema 70s accepts several control connections at once, so this app can run 
 ```bash
 homey app validate --level publish
 homey app run --remote           # run on your Homey Pro
-python3 scripts/make_images.py   # regenerate store and driver images
+python3 -I scripts/make_images.py FRONT.png LIFESTYLE.jpg   # rebuild images from the Marantz studio photos
 ```
 
 Edit `.homeycompose/` and `drivers/*/driver*.compose.json`; `app.json` is generated.
