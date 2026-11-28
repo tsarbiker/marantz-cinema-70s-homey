@@ -31,6 +31,7 @@
 <div class="mz-error" id="error"></div>
 
 <script type="application/javascript">
+  window.addEventListener('error', (e) => { try { Homey.emit('view_error', String(e.message)); } catch (err) { /* ignore */ } });
   const listEl = document.getElementById('list');
   const emptyEl = document.getElementById('empty');
   const errorEl = document.getElementById('error');
@@ -46,6 +47,7 @@
     try {
       const device = await Homey.emit('connect', { ip });
       await Homey.createDevice(device);
+      Homey.emit('created').catch(() => {});
       Homey.done();
     } catch (err) {
       errorEl.textContent = err.message || String(err);

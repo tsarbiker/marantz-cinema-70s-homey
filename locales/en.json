@@ -1,7 +1,8 @@
 {
   "pair": {
     "invalid_ip": "Please enter a valid IP address, for example 192.168.1.50.",
-    "connect_failed": "Could not reach a Marantz receiver at __ip__ (__message__). Check the IP address and that Network Control on the receiver is set to Always On."
+    "connect_failed": "Could not reach a Marantz receiver at __ip__ (__message__). Check the IP address and that Network Control on the receiver is set to Always On.",
+    "already_added": "This receiver is already added as \"__name__\"."
   },
   "device": {
     "offline": "No connection to the receiver",
