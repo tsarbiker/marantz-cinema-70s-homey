@@ -1,0 +1,97 @@
+<style>
+  .mz-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 20px; }
+  .mz-item { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 16px;
+    border: 1px solid var(--homey-line-color, #ddd); border-radius: 10px; background: none; text-align: left; cursor: pointer; }
+  .mz-item:disabled { opacity: .5; }
+  .mz-name { font-weight: 600; }
+  .mz-meta { color: var(--homey-text-color-light, #888); font-size: 13px; }
+  .mz-empty { color: var(--homey-text-color-light, #888); margin: 8px 0 16px; }
+  .mz-error { color: var(--homey-color-danger, #d33); min-height: 1.2em; margin-top: 8px; }
+  .mz-manual { margin-top: 8px; }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title">Choose your receiver</h1>
+  <p class="homey-subtitle">On the receiver, set Setup &gt; Network &gt; Network Control to Always On so Homey can switch it on.</p>
+</header>
+
+<div id="list" class="mz-list"></div>
+<p id="empty" class="mz-empty" style="display:none">Searching the network…</p>
+
+<details class="mz-manual" id="manual">
+  <summary>Enter the IP address yourself</summary>
+  <form class="homey-form" id="form">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ip">IP address</label>
+      <input class="homey-form-input" id="ip" type="text" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" />
+    </div>
+    <button class="homey-button-primary-full" id="connect" type="submit">Connect</button>
+  </form>
+</details>
+<div class="mz-error" id="error"></div>
+
+<script type="application/javascript">
+  const listEl = document.getElementById('list');
+  const emptyEl = document.getElementById('empty');
+  const errorEl = document.getElementById('error');
+  const button = document.getElementById('connect');
+  let busy = false;
+
+  async function add(ip, el) {
+    if (busy) return;
+    busy = true;
+    errorEl.textContent = '';
+    if (el) el.classList.add('is-loading');
+    document.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      const device = await Homey.emit('connect', { ip });
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (err) {
+      errorEl.textContent = err.message || String(err);
+    } finally {
+      busy = false;
+      if (el) el.classList.remove('is-loading');
+      document.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    }
+  }
+
+  function render(items) {
+    listEl.innerHTML = '';
+    emptyEl.style.display = items.length ? 'none' : '';
+    emptyEl.textContent = 'No receivers found yet. Searching the network…';
+    for (const r of items) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mz-item';
+      const left = document.createElement('div');
+      const name = document.createElement('div');
+      name.className = 'mz-name';
+      name.textContent = r.name;
+      const meta = document.createElement('div');
+      meta.className = 'mz-meta';
+      meta.textContent = [r.model, r.ip].filter(Boolean).join(' · ');
+      left.append(name, meta);
+      b.append(left);
+      b.addEventListener('click', () => add(r.ip, b));
+      listEl.append(b);
+    }
+  }
+
+  async function refresh() {
+    try {
+      render(await Homey.emit('discover'));
+    } catch (err) {
+      errorEl.textContent = err.message || String(err);
+    }
+  }
+
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    add(document.getElementById('ip').value, button);
+  });
+
+  emptyEl.style.display = '';
+  refresh();
+  setInterval(() => { if (!busy) refresh(); }, 3000);
+</script>

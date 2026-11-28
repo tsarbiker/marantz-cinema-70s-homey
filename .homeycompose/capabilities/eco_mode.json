@@ -1,0 +1,30 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "ECO mode"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "ON",
+      "title": {
+        "en": "On"
+      }
+    },
+    {
+      "id": "AUTO",
+      "title": {
+        "en": "Auto"
+      }
+    },
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    }
+  ]
+}

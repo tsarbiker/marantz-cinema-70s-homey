@@ -1,0 +1,36 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Display"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "BRI",
+      "title": {
+        "en": "Bright"
+      }
+    },
+    {
+      "id": "DIM",
+      "title": {
+        "en": "Dim"
+      }
+    },
+    {
+      "id": "DAR",
+      "title": {
+        "en": "Dark"
+      }
+    },
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    }
+  ]
+}

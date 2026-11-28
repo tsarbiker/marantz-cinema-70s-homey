@@ -1,0 +1,1063 @@
+{
+  "triggers": [
+    {
+      "id": "input_changed",
+      "title": {
+        "en": "Input changed"
+      },
+      "tokens": [
+        {
+          "name": "input",
+          "type": "string",
+          "title": {
+            "en": "Input"
+          },
+          "example": "Blu-ray"
+        }
+      ]
+    },
+    {
+      "id": "surround_mode_changed",
+      "title": {
+        "en": "Decoding changed"
+      },
+      "hint": {
+        "en": "The surround decoding changed, for example to DOLBY ATMOS."
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Decoding"
+          },
+          "example": "DOLBY ATMOS"
+        }
+      ]
+    },
+    {
+      "id": "now_playing_changed",
+      "title": {
+        "en": "Now playing changed"
+      },
+      "hint": {
+        "en": "A new song or station started playing through HEOS."
+      },
+      "tokens": [
+        {
+          "name": "track",
+          "type": "string",
+          "title": {
+            "en": "Track"
+          },
+          "example": "Be Mine"
+        },
+        {
+          "name": "artist",
+          "type": "string",
+          "title": {
+            "en": "Artist"
+          },
+          "example": "Ofenbach"
+        },
+        {
+          "name": "album",
+          "type": "string",
+          "title": {
+            "en": "Album"
+          },
+          "example": "Be Mine"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "input_is",
+      "title": {
+        "en": "Input is"
+      },
+      "titleFormatted": {
+        "en": "Input !{{is|is not}} [[input]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "input",
+          "placeholder": {
+            "en": "Input"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_input",
+      "title": {
+        "en": "Switch input"
+      },
+      "titleFormatted": {
+        "en": "Switch input to [[input]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "input",
+          "placeholder": {
+            "en": "Input"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_volume_db",
+      "title": {
+        "en": "Set volume in dB"
+      },
+      "titleFormatted": {
+        "en": "Set volume to [[volume]] dB"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "volume",
+          "min": -80,
+          "max": 18,
+          "step": 0.5,
+          "placeholder": {
+            "en": "-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_sound_mode",
+      "title": {
+        "en": "Set sound mode"
+      },
+      "titleFormatted": {
+        "en": "Set Sound mode to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "AUTO",
+              "label": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "MOVIE",
+              "label": {
+                "en": "Movie"
+              }
+            },
+            {
+              "id": "MUSIC",
+              "label": {
+                "en": "Music"
+              }
+            },
+            {
+              "id": "GAME",
+              "label": {
+                "en": "Game"
+              }
+            },
+            {
+              "id": "DIRECT",
+              "label": {
+                "en": "Direct"
+              }
+            },
+            {
+              "id": "PURE DIRECT",
+              "label": {
+                "en": "Pure Direct"
+              }
+            },
+            {
+              "id": "STEREO",
+              "label": {
+                "en": "Stereo"
+              }
+            },
+            {
+              "id": "DOLBY DIGITAL",
+              "label": {
+                "en": "Dolby Surround"
+              }
+            },
+            {
+              "id": "DTS SURROUND",
+              "label": {
+                "en": "DTS Neural:X"
+              }
+            },
+            {
+              "id": "MCH STEREO",
+              "label": {
+                "en": "Multi Ch Stereo"
+              }
+            },
+            {
+              "id": "VIRTUAL",
+              "label": {
+                "en": "Virtual"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_dynamic_eq",
+      "title": {
+        "en": "Set Dynamic EQ"
+      },
+      "titleFormatted": {
+        "en": "Set Dynamic EQ to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_dynamic_volume",
+      "title": {
+        "en": "Set Dynamic Volume"
+      },
+      "titleFormatted": {
+        "en": "Set Dynamic Volume to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "LIT",
+              "label": {
+                "en": "Light"
+              }
+            },
+            {
+              "id": "MED",
+              "label": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "HEV",
+              "label": {
+                "en": "Heavy"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_multeq",
+      "title": {
+        "en": "Set MultEQ"
+      },
+      "titleFormatted": {
+        "en": "Set MultEQ to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "AUDYSSEY",
+              "label": {
+                "en": "Reference"
+              }
+            },
+            {
+              "id": "BYP.LR",
+              "label": {
+                "en": "L/R Bypass"
+              }
+            },
+            {
+              "id": "FLAT",
+              "label": {
+                "en": "Flat"
+              }
+            },
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_cinema_eq",
+      "title": {
+        "en": "Set Cinema EQ"
+      },
+      "titleFormatted": {
+        "en": "Set Cinema EQ to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_loudness_management",
+      "title": {
+        "en": "Set loudness management"
+      },
+      "titleFormatted": {
+        "en": "Set Loudness management to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_tone_control",
+      "title": {
+        "en": "Set tone control"
+      },
+      "titleFormatted": {
+        "en": "Set Tone control to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_bass",
+      "title": {
+        "en": "Set bass"
+      },
+      "titleFormatted": {
+        "en": "Set Bass to [[value]] dB"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "min": -6,
+          "max": 6,
+          "step": 1,
+          "placeholder": {
+            "en": "dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_treble",
+      "title": {
+        "en": "Set treble"
+      },
+      "titleFormatted": {
+        "en": "Set Treble to [[value]] dB"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "min": -6,
+          "max": 6,
+          "step": 1,
+          "placeholder": {
+            "en": "dB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_drc",
+      "title": {
+        "en": "Set dynamic compression"
+      },
+      "titleFormatted": {
+        "en": "Set Dynamic compression to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "AUTO",
+              "label": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "LOW",
+              "label": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "MID",
+              "label": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "HI",
+              "label": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_audio_delay",
+      "title": {
+        "en": "Set audio delay"
+      },
+      "titleFormatted": {
+        "en": "Set Audio delay to [[value]] ms"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "value",
+          "min": 0,
+          "max": 500,
+          "step": 10,
+          "placeholder": {
+            "en": "ms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_sleep_timer",
+      "title": {
+        "en": "Set sleep timer"
+      },
+      "titleFormatted": {
+        "en": "Set Sleep timer to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "010",
+              "label": {
+                "en": "10 min"
+              }
+            },
+            {
+              "id": "020",
+              "label": {
+                "en": "20 min"
+              }
+            },
+            {
+              "id": "030",
+              "label": {
+                "en": "30 min"
+              }
+            },
+            {
+              "id": "060",
+              "label": {
+                "en": "60 min"
+              }
+            },
+            {
+              "id": "090",
+              "label": {
+                "en": "90 min"
+              }
+            },
+            {
+              "id": "120",
+              "label": {
+                "en": "120 min"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_dimmer",
+      "title": {
+        "en": "Set display"
+      },
+      "titleFormatted": {
+        "en": "Set Display to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "BRI",
+              "label": {
+                "en": "Bright"
+              }
+            },
+            {
+              "id": "DIM",
+              "label": {
+                "en": "Dim"
+              }
+            },
+            {
+              "id": "DAR",
+              "label": {
+                "en": "Dark"
+              }
+            },
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_eco_mode",
+      "title": {
+        "en": "Set ECO mode"
+      },
+      "titleFormatted": {
+        "en": "Set ECO mode to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "ON",
+              "label": {
+                "en": "On"
+              }
+            },
+            {
+              "id": "AUTO",
+              "label": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_auto_standby",
+      "title": {
+        "en": "Set auto standby"
+      },
+      "titleFormatted": {
+        "en": "Set Auto standby to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "OFF",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "15M",
+              "label": {
+                "en": "15 min"
+              }
+            },
+            {
+              "id": "30M",
+              "label": {
+                "en": "30 min"
+              }
+            },
+            {
+              "id": "60M",
+              "label": {
+                "en": "60 min"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_hdmi_audio_out",
+      "title": {
+        "en": "Set HDMI audio out"
+      },
+      "titleFormatted": {
+        "en": "Set HDMI audio out to [[value]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "value",
+          "values": [
+            {
+              "id": "AMP",
+              "label": {
+                "en": "Receiver"
+              }
+            },
+            {
+              "id": "TV",
+              "label": {
+                "en": "TV"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart_select",
+      "title": {
+        "en": "Recall Smart Select"
+      },
+      "titleFormatted": {
+        "en": "Recall Smart Select [[slot]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "slot",
+          "values": [
+            {
+              "id": "1",
+              "label": {
+                "en": "1"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "2"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "3"
+              }
+            },
+            {
+              "id": "4",
+              "label": {
+                "en": "4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_channel_level",
+      "title": {
+        "en": "Set speaker level"
+      },
+      "titleFormatted": {
+        "en": "Set [[channel]] level to [[level]] dB"
+      },
+      "hint": {
+        "en": "Changes the level of one speaker for the current input, from -12 to +12 dB."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "channel",
+          "values": [
+            {
+              "id": "FL",
+              "label": {
+                "en": "Front left"
+              }
+            },
+            {
+              "id": "FR",
+              "label": {
+                "en": "Front right"
+              }
+            },
+            {
+              "id": "C",
+              "label": {
+                "en": "Center"
+              }
+            },
+            {
+              "id": "SW",
+              "label": {
+                "en": "Subwoofer"
+              }
+            },
+            {
+              "id": "SL",
+              "label": {
+                "en": "Surround left"
+              }
+            },
+            {
+              "id": "SR",
+              "label": {
+                "en": "Surround right"
+              }
+            },
+            {
+              "id": "SBL",
+              "label": {
+                "en": "Surround back left"
+              }
+            },
+            {
+              "id": "SBR",
+              "label": {
+                "en": "Surround back right"
+              }
+            },
+            {
+              "id": "FHL",
+              "label": {
+                "en": "Front height left"
+              }
+            },
+            {
+              "id": "FHR",
+              "label": {
+                "en": "Front height right"
+              }
+            },
+            {
+              "id": "TFL",
+              "label": {
+                "en": "Top front left"
+              }
+            },
+            {
+              "id": "TFR",
+              "label": {
+                "en": "Top front right"
+              }
+            },
+            {
+              "id": "TML",
+              "label": {
+                "en": "Top middle left"
+              }
+            },
+            {
+              "id": "TMR",
+              "label": {
+                "en": "Top middle right"
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "name": "level",
+          "min": -12,
+          "max": 12,
+          "step": 0.5,
+          "placeholder": {
+            "en": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuner_preset",
+      "title": {
+        "en": "Tune to preset"
+      },
+      "titleFormatted": {
+        "en": "Tune to preset [[preset]]"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "preset",
+          "min": 1,
+          "max": 56,
+          "step": 1,
+          "placeholder": {
+            "en": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuner_frequency",
+      "title": {
+        "en": "Tune to FM frequency"
+      },
+      "titleFormatted": {
+        "en": "Tune to [[frequency]] MHz"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "frequency",
+          "min": 87.5,
+          "max": 108,
+          "step": 0.05,
+          "placeholder": {
+            "en": "101.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_favourite",
+      "title": {
+        "en": "Play HEOS favourite"
+      },
+      "titleFormatted": {
+        "en": "Play HEOS favourite [[favourite]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "favourite",
+          "placeholder": {
+            "en": "Favourite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_tidal_playlist",
+      "title": {
+        "en": "Play TIDAL playlist"
+      },
+      "titleFormatted": {
+        "en": "Play TIDAL playlist [[playlist]] ([[mode]], shuffle [[shuffle]])"
+      },
+      "hint": {
+        "en": "Plays one of your TIDAL playlists (created by you or favourited) through HEOS on the receiver. TIDAL must be signed in in the HEOS app."
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "playlist",
+          "placeholder": {
+            "en": "Playlist"
+          }
+        },
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "4",
+              "label": {
+                "en": "replace queue"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "play now"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "play next"
+              }
+            },
+            {
+              "id": "3",
+              "label": {
+                "en": "add to end"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "shuffle",
+          "values": [
+            {
+              "id": "keep",
+              "label": {
+                "en": "unchanged"
+              }
+            },
+            {
+              "id": "on",
+              "label": {
+                "en": "on"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play_url",
+      "title": {
+        "en": "Play a URL"
+      },
+      "titleFormatted": {
+        "en": "Play [[url]]"
+      },
+      "hint": {
+        "en": "Plays an audio stream or file URL through HEOS, for example an internet radio stream."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "url",
+          "placeholder": {
+            "en": "https://..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "send_command",
+      "title": {
+        "en": "Send a control command"
+      },
+      "titleFormatted": {
+        "en": "Send control command [[command]]"
+      },
+      "hint": {
+        "en": "For advanced users: sends a raw command from the Marantz control protocol, for example PSDYNVOL MED or MSSTEREO."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "command",
+          "placeholder": {
+            "en": "PSDYNVOL MED"
+          }
+        }
+      ]
+    }
+  ]
+}

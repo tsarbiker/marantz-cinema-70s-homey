@@ -1,0 +1,2314 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "be.tsarbiker.marantzcinema",
+  "version": "1.0.0",
+  "compatibility": ">=8.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Marantz Cinema 70s"
+  },
+  "description": {
+    "en": "Control your home cinema receiver from Homey"
+  },
+  "category": [
+    "music"
+  ],
+  "tags": {
+    "en": [
+      "marantz",
+      "cinema 70s",
+      "av receiver",
+      "amplifier",
+      "home cinema",
+      "surround",
+      "heos"
+    ]
+  },
+  "brandColor": "#1E1E22",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Nicolas Remy"
+  },
+  "source": "https://github.com/tsarbiker/marantz-cinema-70s-homey",
+  "bugs": {
+    "url": "https://github.com/tsarbiker/marantz-cinema-70s-homey/issues"
+  },
+  "homepage": "https://github.com/tsarbiker/marantz-cinema-70s-homey",
+  "flow": {
+    "triggers": [
+      {
+        "id": "input_changed",
+        "title": {
+          "en": "Input changed"
+        },
+        "tokens": [
+          {
+            "name": "input",
+            "type": "string",
+            "title": {
+              "en": "Input"
+            },
+            "example": "Blu-ray"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          }
+        ]
+      },
+      {
+        "id": "surround_mode_changed",
+        "title": {
+          "en": "Decoding changed"
+        },
+        "hint": {
+          "en": "The surround decoding changed, for example to DOLBY ATMOS."
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Decoding"
+            },
+            "example": "DOLBY ATMOS"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          }
+        ]
+      },
+      {
+        "id": "now_playing_changed",
+        "title": {
+          "en": "Now playing changed"
+        },
+        "hint": {
+          "en": "A new song or station started playing through HEOS."
+        },
+        "tokens": [
+          {
+            "name": "track",
+            "type": "string",
+            "title": {
+              "en": "Track"
+            },
+            "example": "Be Mine"
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "title": {
+              "en": "Artist"
+            },
+            "example": "Ofenbach"
+          },
+          {
+            "name": "album",
+            "type": "string",
+            "title": {
+              "en": "Album"
+            },
+            "example": "Be Mine"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "input_is",
+        "title": {
+          "en": "Input is"
+        },
+        "titleFormatted": {
+          "en": "Input !{{is|is not}} [[input]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "autocomplete",
+            "name": "input",
+            "placeholder": {
+              "en": "Input"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_input",
+        "title": {
+          "en": "Switch input"
+        },
+        "titleFormatted": {
+          "en": "Switch input to [[input]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "autocomplete",
+            "name": "input",
+            "placeholder": {
+              "en": "Input"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_volume_db",
+        "title": {
+          "en": "Set volume in dB"
+        },
+        "titleFormatted": {
+          "en": "Set volume to [[volume]] dB"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "volume",
+            "min": -80,
+            "max": 18,
+            "step": 0.5,
+            "placeholder": {
+              "en": "-30"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_sound_mode",
+        "title": {
+          "en": "Set sound mode"
+        },
+        "titleFormatted": {
+          "en": "Set Sound mode to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "AUTO",
+                "label": {
+                  "en": "Auto"
+                }
+              },
+              {
+                "id": "MOVIE",
+                "label": {
+                  "en": "Movie"
+                }
+              },
+              {
+                "id": "MUSIC",
+                "label": {
+                  "en": "Music"
+                }
+              },
+              {
+                "id": "GAME",
+                "label": {
+                  "en": "Game"
+                }
+              },
+              {
+                "id": "DIRECT",
+                "label": {
+                  "en": "Direct"
+                }
+              },
+              {
+                "id": "PURE DIRECT",
+                "label": {
+                  "en": "Pure Direct"
+                }
+              },
+              {
+                "id": "STEREO",
+                "label": {
+                  "en": "Stereo"
+                }
+              },
+              {
+                "id": "DOLBY DIGITAL",
+                "label": {
+                  "en": "Dolby Surround"
+                }
+              },
+              {
+                "id": "DTS SURROUND",
+                "label": {
+                  "en": "DTS Neural:X"
+                }
+              },
+              {
+                "id": "MCH STEREO",
+                "label": {
+                  "en": "Multi Ch Stereo"
+                }
+              },
+              {
+                "id": "VIRTUAL",
+                "label": {
+                  "en": "Virtual"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_dynamic_eq",
+        "title": {
+          "en": "Set Dynamic EQ"
+        },
+        "titleFormatted": {
+          "en": "Set Dynamic EQ to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_dynamic_volume",
+        "title": {
+          "en": "Set Dynamic Volume"
+        },
+        "titleFormatted": {
+          "en": "Set Dynamic Volume to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "LIT",
+                "label": {
+                  "en": "Light"
+                }
+              },
+              {
+                "id": "MED",
+                "label": {
+                  "en": "Medium"
+                }
+              },
+              {
+                "id": "HEV",
+                "label": {
+                  "en": "Heavy"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_multeq",
+        "title": {
+          "en": "Set MultEQ"
+        },
+        "titleFormatted": {
+          "en": "Set MultEQ to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "AUDYSSEY",
+                "label": {
+                  "en": "Reference"
+                }
+              },
+              {
+                "id": "BYP.LR",
+                "label": {
+                  "en": "L/R Bypass"
+                }
+              },
+              {
+                "id": "FLAT",
+                "label": {
+                  "en": "Flat"
+                }
+              },
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_cinema_eq",
+        "title": {
+          "en": "Set Cinema EQ"
+        },
+        "titleFormatted": {
+          "en": "Set Cinema EQ to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_loudness_management",
+        "title": {
+          "en": "Set loudness management"
+        },
+        "titleFormatted": {
+          "en": "Set Loudness management to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_tone_control",
+        "title": {
+          "en": "Set tone control"
+        },
+        "titleFormatted": {
+          "en": "Set Tone control to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_bass",
+        "title": {
+          "en": "Set bass"
+        },
+        "titleFormatted": {
+          "en": "Set Bass to [[value]] dB"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "placeholder": {
+              "en": "dB"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_treble",
+        "title": {
+          "en": "Set treble"
+        },
+        "titleFormatted": {
+          "en": "Set Treble to [[value]] dB"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "placeholder": {
+              "en": "dB"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_drc",
+        "title": {
+          "en": "Set dynamic compression"
+        },
+        "titleFormatted": {
+          "en": "Set Dynamic compression to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "AUTO",
+                "label": {
+                  "en": "Auto"
+                }
+              },
+              {
+                "id": "LOW",
+                "label": {
+                  "en": "Low"
+                }
+              },
+              {
+                "id": "MID",
+                "label": {
+                  "en": "Medium"
+                }
+              },
+              {
+                "id": "HI",
+                "label": {
+                  "en": "High"
+                }
+              },
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_audio_delay",
+        "title": {
+          "en": "Set audio delay"
+        },
+        "titleFormatted": {
+          "en": "Set Audio delay to [[value]] ms"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "min": 0,
+            "max": 500,
+            "step": 10,
+            "placeholder": {
+              "en": "ms"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_sleep_timer",
+        "title": {
+          "en": "Set sleep timer"
+        },
+        "titleFormatted": {
+          "en": "Set Sleep timer to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "010",
+                "label": {
+                  "en": "10 min"
+                }
+              },
+              {
+                "id": "020",
+                "label": {
+                  "en": "20 min"
+                }
+              },
+              {
+                "id": "030",
+                "label": {
+                  "en": "30 min"
+                }
+              },
+              {
+                "id": "060",
+                "label": {
+                  "en": "60 min"
+                }
+              },
+              {
+                "id": "090",
+                "label": {
+                  "en": "90 min"
+                }
+              },
+              {
+                "id": "120",
+                "label": {
+                  "en": "120 min"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_dimmer",
+        "title": {
+          "en": "Set display"
+        },
+        "titleFormatted": {
+          "en": "Set Display to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "BRI",
+                "label": {
+                  "en": "Bright"
+                }
+              },
+              {
+                "id": "DIM",
+                "label": {
+                  "en": "Dim"
+                }
+              },
+              {
+                "id": "DAR",
+                "label": {
+                  "en": "Dark"
+                }
+              },
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_eco_mode",
+        "title": {
+          "en": "Set ECO mode"
+        },
+        "titleFormatted": {
+          "en": "Set ECO mode to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "ON",
+                "label": {
+                  "en": "On"
+                }
+              },
+              {
+                "id": "AUTO",
+                "label": {
+                  "en": "Auto"
+                }
+              },
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_auto_standby",
+        "title": {
+          "en": "Set auto standby"
+        },
+        "titleFormatted": {
+          "en": "Set Auto standby to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "OFF",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "15M",
+                "label": {
+                  "en": "15 min"
+                }
+              },
+              {
+                "id": "30M",
+                "label": {
+                  "en": "30 min"
+                }
+              },
+              {
+                "id": "60M",
+                "label": {
+                  "en": "60 min"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_hdmi_audio_out",
+        "title": {
+          "en": "Set HDMI audio out"
+        },
+        "titleFormatted": {
+          "en": "Set HDMI audio out to [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "values": [
+              {
+                "id": "AMP",
+                "label": {
+                  "en": "Receiver"
+                }
+              },
+              {
+                "id": "TV",
+                "label": {
+                  "en": "TV"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "smart_select",
+        "title": {
+          "en": "Recall Smart Select"
+        },
+        "titleFormatted": {
+          "en": "Recall Smart Select [[slot]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "slot",
+            "values": [
+              {
+                "id": "1",
+                "label": {
+                  "en": "1"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "2"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "3"
+                }
+              },
+              {
+                "id": "4",
+                "label": {
+                  "en": "4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_channel_level",
+        "title": {
+          "en": "Set speaker level"
+        },
+        "titleFormatted": {
+          "en": "Set [[channel]] level to [[level]] dB"
+        },
+        "hint": {
+          "en": "Changes the level of one speaker for the current input, from -12 to +12 dB."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "dropdown",
+            "name": "channel",
+            "values": [
+              {
+                "id": "FL",
+                "label": {
+                  "en": "Front left"
+                }
+              },
+              {
+                "id": "FR",
+                "label": {
+                  "en": "Front right"
+                }
+              },
+              {
+                "id": "C",
+                "label": {
+                  "en": "Center"
+                }
+              },
+              {
+                "id": "SW",
+                "label": {
+                  "en": "Subwoofer"
+                }
+              },
+              {
+                "id": "SL",
+                "label": {
+                  "en": "Surround left"
+                }
+              },
+              {
+                "id": "SR",
+                "label": {
+                  "en": "Surround right"
+                }
+              },
+              {
+                "id": "SBL",
+                "label": {
+                  "en": "Surround back left"
+                }
+              },
+              {
+                "id": "SBR",
+                "label": {
+                  "en": "Surround back right"
+                }
+              },
+              {
+                "id": "FHL",
+                "label": {
+                  "en": "Front height left"
+                }
+              },
+              {
+                "id": "FHR",
+                "label": {
+                  "en": "Front height right"
+                }
+              },
+              {
+                "id": "TFL",
+                "label": {
+                  "en": "Top front left"
+                }
+              },
+              {
+                "id": "TFR",
+                "label": {
+                  "en": "Top front right"
+                }
+              },
+              {
+                "id": "TML",
+                "label": {
+                  "en": "Top middle left"
+                }
+              },
+              {
+                "id": "TMR",
+                "label": {
+                  "en": "Top middle right"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "level",
+            "min": -12,
+            "max": 12,
+            "step": 0.5,
+            "placeholder": {
+              "en": "0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tuner_preset",
+        "title": {
+          "en": "Tune to preset"
+        },
+        "titleFormatted": {
+          "en": "Tune to preset [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "preset",
+            "min": 1,
+            "max": 56,
+            "step": 1,
+            "placeholder": {
+              "en": "1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tuner_frequency",
+        "title": {
+          "en": "Tune to FM frequency"
+        },
+        "titleFormatted": {
+          "en": "Tune to [[frequency]] MHz"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "number",
+            "name": "frequency",
+            "min": 87.5,
+            "max": 108,
+            "step": 0.05,
+            "placeholder": {
+              "en": "101.2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_favourite",
+        "title": {
+          "en": "Play HEOS favourite"
+        },
+        "titleFormatted": {
+          "en": "Play HEOS favourite [[favourite]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "autocomplete",
+            "name": "favourite",
+            "placeholder": {
+              "en": "Favourite"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_tidal_playlist",
+        "title": {
+          "en": "Play TIDAL playlist"
+        },
+        "titleFormatted": {
+          "en": "Play TIDAL playlist [[playlist]] ([[mode]], shuffle [[shuffle]])"
+        },
+        "hint": {
+          "en": "Plays one of your TIDAL playlists (created by you or favourited) through HEOS on the receiver. TIDAL must be signed in in the HEOS app."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "autocomplete",
+            "name": "playlist",
+            "placeholder": {
+              "en": "Playlist"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              {
+                "id": "4",
+                "label": {
+                  "en": "replace queue"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "play now"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "play next"
+                }
+              },
+              {
+                "id": "3",
+                "label": {
+                  "en": "add to end"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "shuffle",
+            "values": [
+              {
+                "id": "keep",
+                "label": {
+                  "en": "unchanged"
+                }
+              },
+              {
+                "id": "on",
+                "label": {
+                  "en": "on"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "play_url",
+        "title": {
+          "en": "Play a URL"
+        },
+        "titleFormatted": {
+          "en": "Play [[url]]"
+        },
+        "hint": {
+          "en": "Plays an audio stream or file URL through HEOS, for example an internet radio stream."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "text",
+            "name": "url",
+            "placeholder": {
+              "en": "https://..."
+            }
+          }
+        ]
+      },
+      {
+        "id": "send_command",
+        "title": {
+          "en": "Send a control command"
+        },
+        "titleFormatted": {
+          "en": "Send control command [[command]]"
+        },
+        "hint": {
+          "en": "For advanced users: sends a raw command from the Marantz control protocol, for example PSDYNVOL MED or MSSTEREO."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cinema70s"
+          },
+          {
+            "type": "text",
+            "name": "command",
+            "placeholder": {
+              "en": "PSDYNVOL MED"
+            }
+          }
+        ]
+      },
+      {
+        "id": "zone2_set_input",
+        "title": {
+          "en": "Switch zone 2 input"
+        },
+        "titleFormatted": {
+          "en": "Switch zone 2 input to [[input]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zone2"
+          },
+          {
+            "type": "dropdown",
+            "name": "input",
+            "values": [
+              {
+                "id": "SOURCE",
+                "label": {
+                  "en": "Same as main zone"
+                }
+              },
+              {
+                "id": "SAT/CBL",
+                "label": {
+                  "en": "CBL/SAT"
+                }
+              },
+              {
+                "id": "BD",
+                "label": {
+                  "en": "Blu-ray"
+                }
+              },
+              {
+                "id": "GAME",
+                "label": {
+                  "en": "Game"
+                }
+              },
+              {
+                "id": "MPLAY",
+                "label": {
+                  "en": "Media Player"
+                }
+              },
+              {
+                "id": "TV",
+                "label": {
+                  "en": "TV Audio"
+                }
+              },
+              {
+                "id": "AUX1",
+                "label": {
+                  "en": "AUX 1"
+                }
+              },
+              {
+                "id": "AUX2",
+                "label": {
+                  "en": "AUX 2"
+                }
+              },
+              {
+                "id": "PHONO",
+                "label": {
+                  "en": "Phono"
+                }
+              },
+              {
+                "id": "CD",
+                "label": {
+                  "en": "CD"
+                }
+              },
+              {
+                "id": "TUNER",
+                "label": {
+                  "en": "Tuner"
+                }
+              },
+              {
+                "id": "NET",
+                "label": {
+                  "en": "HEOS Music"
+                }
+              },
+              {
+                "id": "BT",
+                "label": {
+                  "en": "Bluetooth"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "zone2_set_volume_db",
+        "title": {
+          "en": "Set zone 2 volume in dB"
+        },
+        "titleFormatted": {
+          "en": "Set zone 2 volume to [[volume]] dB"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zone2"
+          },
+          {
+            "type": "number",
+            "name": "volume",
+            "min": -80,
+            "max": 18,
+            "step": 1,
+            "placeholder": {
+              "en": "-30"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Cinema 70s (main zone)"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "volume_set",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "volume_db",
+        "speaker_playing",
+        "speaker_prev",
+        "speaker_next",
+        "speaker_shuffle",
+        "speaker_repeat",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album",
+        "input_source",
+        "sound_mode",
+        "surround_mode",
+        "audio_signal",
+        "dynamic_eq",
+        "dynamic_volume",
+        "multeq",
+        "cinema_eq",
+        "loudness_management",
+        "tone_control",
+        "bass",
+        "treble",
+        "drc",
+        "audio_delay",
+        "sleep_timer",
+        "dimmer",
+        "eco_mode",
+        "auto_standby",
+        "hdmi_audio_out",
+        "tuner_station"
+      ],
+      "capabilitiesOptions": {
+        "volume_set": {
+          "title": {
+            "en": "Volume level"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "heos",
+      "images": {
+        "small": "/drivers/cinema70s/assets/images/small.png",
+        "large": "/drivers/cinema70s/assets/images/large.png",
+        "xlarge": "/drivers/cinema70s/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "find_receiver"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address"
+              },
+              "value": "",
+              "hint": {
+                "en": "Give the receiver a fixed IP address in your router so Homey can always find it."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Volume"
+          },
+          "children": [
+            {
+              "id": "max_volume_db",
+              "type": "number",
+              "label": {
+                "en": "Maximum volume"
+              },
+              "value": 0,
+              "min": -80,
+              "max": 18,
+              "step": 0.5,
+              "units": {
+                "en": "dB"
+              },
+              "hint": {
+                "en": "Homey and Flows never set the volume above this level. The volume slider spans -80 dB up to this level."
+              }
+            },
+            {
+              "id": "volume_step_db",
+              "type": "number",
+              "label": {
+                "en": "Volume up/down step"
+              },
+              "value": 1,
+              "min": 0.5,
+              "max": 10,
+              "step": 0.5,
+              "units": {
+                "en": "dB"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "cinema70s"
+    },
+    {
+      "name": {
+        "en": "Cinema 70s (zone 2)"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "volume_set",
+        "volume_up",
+        "volume_down",
+        "volume_mute",
+        "volume_db",
+        "zone_input",
+        "sleep_timer"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "heos",
+      "images": {
+        "small": "/drivers/zone2/assets/images/small.png",
+        "large": "/drivers/zone2/assets/images/large.png",
+        "xlarge": "/drivers/zone2/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "find_receiver"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address"
+              },
+              "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Volume"
+          },
+          "children": [
+            {
+              "id": "max_volume_db",
+              "type": "number",
+              "label": {
+                "en": "Maximum volume"
+              },
+              "value": 0,
+              "min": -80,
+              "max": 18,
+              "step": 1,
+              "units": {
+                "en": "dB"
+              },
+              "hint": {
+                "en": "Homey and Flows never set the zone 2 volume above this level."
+              }
+            },
+            {
+              "id": "volume_step_db",
+              "type": "number",
+              "label": {
+                "en": "Volume up/down step"
+              },
+              "value": 1,
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "units": {
+                "en": "dB"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "zone2"
+    }
+  ],
+  "capabilities": {
+    "audio_delay": {
+      "type": "number",
+      "title": {
+        "en": "Audio delay"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "icon": "/assets/capability_settings.svg",
+      "min": 0,
+      "max": 500,
+      "step": 10,
+      "decimals": 0,
+      "units": {
+        "en": "ms"
+      },
+      "insights": false
+    },
+    "audio_signal": {
+      "type": "string",
+      "title": {
+        "en": "Audio signal"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_surround.svg",
+      "insights": false
+    },
+    "auto_standby": {
+      "type": "enum",
+      "title": {
+        "en": "Auto standby"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "15M",
+          "title": {
+            "en": "15 min"
+          }
+        },
+        {
+          "id": "30M",
+          "title": {
+            "en": "30 min"
+          }
+        },
+        {
+          "id": "60M",
+          "title": {
+            "en": "60 min"
+          }
+        }
+      ]
+    },
+    "bass": {
+      "type": "number",
+      "title": {
+        "en": "Bass"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "icon": "/assets/capability_settings.svg",
+      "min": -6,
+      "max": 6,
+      "step": 1,
+      "decimals": 0,
+      "units": {
+        "en": "dB"
+      },
+      "insights": false
+    },
+    "cinema_eq": {
+      "type": "boolean",
+      "title": {
+        "en": "Cinema EQ"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability_settings.svg",
+      "insights": false
+    },
+    "dimmer": {
+      "type": "enum",
+      "title": {
+        "en": "Display"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "BRI",
+          "title": {
+            "en": "Bright"
+          }
+        },
+        {
+          "id": "DIM",
+          "title": {
+            "en": "Dim"
+          }
+        },
+        {
+          "id": "DAR",
+          "title": {
+            "en": "Dark"
+          }
+        },
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        }
+      ]
+    },
+    "drc": {
+      "type": "enum",
+      "title": {
+        "en": "Dynamic compression"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "AUTO",
+          "title": {
+            "en": "Auto"
+          }
+        },
+        {
+          "id": "LOW",
+          "title": {
+            "en": "Low"
+          }
+        },
+        {
+          "id": "MID",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "id": "HI",
+          "title": {
+            "en": "High"
+          }
+        },
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        }
+      ]
+    },
+    "dynamic_eq": {
+      "type": "boolean",
+      "title": {
+        "en": "Dynamic EQ"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability_settings.svg",
+      "insights": false
+    },
+    "dynamic_volume": {
+      "type": "enum",
+      "title": {
+        "en": "Dynamic Volume"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "LIT",
+          "title": {
+            "en": "Light"
+          }
+        },
+        {
+          "id": "MED",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "id": "HEV",
+          "title": {
+            "en": "Heavy"
+          }
+        }
+      ]
+    },
+    "eco_mode": {
+      "type": "enum",
+      "title": {
+        "en": "ECO mode"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "ON",
+          "title": {
+            "en": "On"
+          }
+        },
+        {
+          "id": "AUTO",
+          "title": {
+            "en": "Auto"
+          }
+        },
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        }
+      ]
+    },
+    "hdmi_audio_out": {
+      "type": "enum",
+      "title": {
+        "en": "HDMI audio out"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "AMP",
+          "title": {
+            "en": "Receiver"
+          }
+        },
+        {
+          "id": "TV",
+          "title": {
+            "en": "TV"
+          }
+        }
+      ]
+    },
+    "input_source": {
+      "type": "enum",
+      "title": {
+        "en": "Input"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_input.svg",
+      "values": [
+        {
+          "id": "SAT/CBL",
+          "title": {
+            "en": "CBL/SAT"
+          }
+        },
+        {
+          "id": "BD",
+          "title": {
+            "en": "Blu-ray"
+          }
+        },
+        {
+          "id": "GAME",
+          "title": {
+            "en": "Game"
+          }
+        },
+        {
+          "id": "MPLAY",
+          "title": {
+            "en": "Media Player"
+          }
+        },
+        {
+          "id": "TV",
+          "title": {
+            "en": "TV Audio"
+          }
+        },
+        {
+          "id": "AUX1",
+          "title": {
+            "en": "AUX 1"
+          }
+        },
+        {
+          "id": "AUX2",
+          "title": {
+            "en": "AUX 2"
+          }
+        },
+        {
+          "id": "PHONO",
+          "title": {
+            "en": "Phono"
+          }
+        },
+        {
+          "id": "CD",
+          "title": {
+            "en": "CD"
+          }
+        },
+        {
+          "id": "TUNER",
+          "title": {
+            "en": "Tuner"
+          }
+        },
+        {
+          "id": "NET",
+          "title": {
+            "en": "HEOS Music"
+          }
+        },
+        {
+          "id": "BT",
+          "title": {
+            "en": "Bluetooth"
+          }
+        }
+      ]
+    },
+    "loudness_management": {
+      "type": "boolean",
+      "title": {
+        "en": "Loudness management"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability_settings.svg",
+      "insights": false
+    },
+    "multeq": {
+      "type": "enum",
+      "title": {
+        "en": "MultEQ"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "AUDYSSEY",
+          "title": {
+            "en": "Reference"
+          }
+        },
+        {
+          "id": "BYP.LR",
+          "title": {
+            "en": "L/R Bypass"
+          }
+        },
+        {
+          "id": "FLAT",
+          "title": {
+            "en": "Flat"
+          }
+        },
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        }
+      ]
+    },
+    "sleep_timer": {
+      "type": "enum",
+      "title": {
+        "en": "Sleep timer"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_settings.svg",
+      "values": [
+        {
+          "id": "OFF",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "010",
+          "title": {
+            "en": "10 min"
+          }
+        },
+        {
+          "id": "020",
+          "title": {
+            "en": "20 min"
+          }
+        },
+        {
+          "id": "030",
+          "title": {
+            "en": "30 min"
+          }
+        },
+        {
+          "id": "060",
+          "title": {
+            "en": "60 min"
+          }
+        },
+        {
+          "id": "090",
+          "title": {
+            "en": "90 min"
+          }
+        },
+        {
+          "id": "120",
+          "title": {
+            "en": "120 min"
+          }
+        }
+      ]
+    },
+    "sound_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Sound mode"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_surround.svg",
+      "values": [
+        {
+          "id": "AUTO",
+          "title": {
+            "en": "Auto"
+          }
+        },
+        {
+          "id": "MOVIE",
+          "title": {
+            "en": "Movie"
+          }
+        },
+        {
+          "id": "MUSIC",
+          "title": {
+            "en": "Music"
+          }
+        },
+        {
+          "id": "GAME",
+          "title": {
+            "en": "Game"
+          }
+        },
+        {
+          "id": "DIRECT",
+          "title": {
+            "en": "Direct"
+          }
+        },
+        {
+          "id": "PURE DIRECT",
+          "title": {
+            "en": "Pure Direct"
+          }
+        },
+        {
+          "id": "STEREO",
+          "title": {
+            "en": "Stereo"
+          }
+        },
+        {
+          "id": "DOLBY DIGITAL",
+          "title": {
+            "en": "Dolby Surround"
+          }
+        },
+        {
+          "id": "DTS SURROUND",
+          "title": {
+            "en": "DTS Neural:X"
+          }
+        },
+        {
+          "id": "MCH STEREO",
+          "title": {
+            "en": "Multi Ch Stereo"
+          }
+        },
+        {
+          "id": "VIRTUAL",
+          "title": {
+            "en": "Virtual"
+          }
+        }
+      ]
+    },
+    "surround_mode": {
+      "type": "string",
+      "title": {
+        "en": "Decoding"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_surround.svg",
+      "insights": false
+    },
+    "tone_control": {
+      "type": "boolean",
+      "title": {
+        "en": "Tone control"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability_settings.svg",
+      "insights": false
+    },
+    "treble": {
+      "type": "number",
+      "title": {
+        "en": "Treble"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "icon": "/assets/capability_settings.svg",
+      "min": -6,
+      "max": 6,
+      "step": 1,
+      "decimals": 0,
+      "units": {
+        "en": "dB"
+      },
+      "insights": false
+    },
+    "tuner_station": {
+      "type": "string",
+      "title": {
+        "en": "Tuner"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_radio.svg",
+      "insights": false
+    },
+    "volume_db": {
+      "type": "number",
+      "title": {
+        "en": "Volume"
+      },
+      "units": {
+        "en": "dB"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_volume.svg",
+      "insights": false
+    },
+    "zone_input": {
+      "type": "enum",
+      "title": {
+        "en": "Input"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capability_input.svg",
+      "values": [
+        {
+          "id": "SOURCE",
+          "title": {
+            "en": "Same as main zone"
+          }
+        },
+        {
+          "id": "SAT/CBL",
+          "title": {
+            "en": "CBL/SAT"
+          }
+        },
+        {
+          "id": "BD",
+          "title": {
+            "en": "Blu-ray"
+          }
+        },
+        {
+          "id": "GAME",
+          "title": {
+            "en": "Game"
+          }
+        },
+        {
+          "id": "MPLAY",
+          "title": {
+            "en": "Media Player"
+          }
+        },
+        {
+          "id": "TV",
+          "title": {
+            "en": "TV Audio"
+          }
+        },
+        {
+          "id": "AUX1",
+          "title": {
+            "en": "AUX 1"
+          }
+        },
+        {
+          "id": "AUX2",
+          "title": {
+            "en": "AUX 2"
+          }
+        },
+        {
+          "id": "PHONO",
+          "title": {
+            "en": "Phono"
+          }
+        },
+        {
+          "id": "CD",
+          "title": {
+            "en": "CD"
+          }
+        },
+        {
+          "id": "TUNER",
+          "title": {
+            "en": "Tuner"
+          }
+        },
+        {
+          "id": "NET",
+          "title": {
+            "en": "HEOS Music"
+          }
+        },
+        {
+          "id": "BT",
+          "title": {
+            "en": "Bluetooth"
+          }
+        }
+      ]
+    }
+  },
+  "discovery": {
+    "heos": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "heos-audio",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.did}}"
+    }
+  }
+}

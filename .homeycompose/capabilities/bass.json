@@ -1,0 +1,18 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Bass"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "icon": "/assets/capability_settings.svg",
+  "min": -6,
+  "max": 6,
+  "step": 1,
+  "decimals": 0,
+  "units": {
+    "en": "dB"
+  },
+  "insights": false
+}

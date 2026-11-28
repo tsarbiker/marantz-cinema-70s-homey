@@ -1,0 +1,36 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Dynamic Volume"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "LIT",
+      "title": {
+        "en": "Light"
+      }
+    },
+    {
+      "id": "MED",
+      "title": {
+        "en": "Medium"
+      }
+    },
+    {
+      "id": "HEV",
+      "title": {
+        "en": "Heavy"
+      }
+    }
+  ]
+}

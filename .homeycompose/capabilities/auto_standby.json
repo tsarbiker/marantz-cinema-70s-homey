@@ -1,0 +1,36 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Auto standby"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "15M",
+      "title": {
+        "en": "15 min"
+      }
+    },
+    {
+      "id": "30M",
+      "title": {
+        "en": "30 min"
+      }
+    },
+    {
+      "id": "60M",
+      "title": {
+        "en": "60 min"
+      }
+    }
+  ]
+}

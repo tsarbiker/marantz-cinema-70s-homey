@@ -1,0 +1,90 @@
+{
+  "name": {
+    "en": "Cinema 70s (zone 2)"
+  },
+  "class": "speaker",
+  "capabilities": [
+    "onoff",
+    "volume_set",
+    "volume_up",
+    "volume_down",
+    "volume_mute",
+    "volume_db",
+    "zone_input",
+    "sleep_timer"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "discovery": "heos",
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "find_receiver"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection"
+      },
+      "children": [
+        {
+          "id": "ip",
+          "type": "text",
+          "label": {
+            "en": "IP address"
+          },
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Volume"
+      },
+      "children": [
+        {
+          "id": "max_volume_db",
+          "type": "number",
+          "label": {
+            "en": "Maximum volume"
+          },
+          "value": 0,
+          "min": -80,
+          "max": 18,
+          "step": 1,
+          "units": {
+            "en": "dB"
+          },
+          "hint": {
+            "en": "Homey and Flows never set the zone 2 volume above this level."
+          }
+        },
+        {
+          "id": "volume_step_db",
+          "type": "number",
+          "label": {
+            "en": "Volume up/down step"
+          },
+          "value": 1,
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "units": {
+            "en": "dB"
+          }
+        }
+      ]
+    }
+  ]
+}

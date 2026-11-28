@@ -1,0 +1,36 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "MultEQ"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "AUDYSSEY",
+      "title": {
+        "en": "Reference"
+      }
+    },
+    {
+      "id": "BYP.LR",
+      "title": {
+        "en": "L/R Bypass"
+      }
+    },
+    {
+      "id": "FLAT",
+      "title": {
+        "en": "Flat"
+      }
+    },
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    }
+  ]
+}

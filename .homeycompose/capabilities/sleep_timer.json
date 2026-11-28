@@ -1,0 +1,54 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Sleep timer"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    },
+    {
+      "id": "010",
+      "title": {
+        "en": "10 min"
+      }
+    },
+    {
+      "id": "020",
+      "title": {
+        "en": "20 min"
+      }
+    },
+    {
+      "id": "030",
+      "title": {
+        "en": "30 min"
+      }
+    },
+    {
+      "id": "060",
+      "title": {
+        "en": "60 min"
+      }
+    },
+    {
+      "id": "090",
+      "title": {
+        "en": "90 min"
+      }
+    },
+    {
+      "id": "120",
+      "title": {
+        "en": "120 min"
+      }
+    }
+  ]
+}

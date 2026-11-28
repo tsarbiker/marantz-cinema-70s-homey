@@ -1,0 +1,18 @@
+{
+  "pair": {
+    "invalid_ip": "Please enter a valid IP address, for example 192.168.1.50.",
+    "connect_failed": "Could not reach a Marantz receiver at __ip__ (__message__). Check the IP address and that Network Control is set to Always On on the receiver."
+  },
+  "device": {
+    "offline": "No connection to the receiver",
+    "heos_offline": "No connection to HEOS on the receiver",
+    "tidal_not_linked": "TIDAL is not signed in on the receiver. Sign in to TIDAL in the HEOS app first."
+  },
+  "control": {
+    "invalid_volume": "Volume must be between -80 and +18 dB."
+  },
+  "tidal": {
+    "created": "Created by me",
+    "favorited": "Favourited"
+  }
+}

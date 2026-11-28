@@ -1,0 +1,78 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Sound mode"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_surround.svg",
+  "values": [
+    {
+      "id": "AUTO",
+      "title": {
+        "en": "Auto"
+      }
+    },
+    {
+      "id": "MOVIE",
+      "title": {
+        "en": "Movie"
+      }
+    },
+    {
+      "id": "MUSIC",
+      "title": {
+        "en": "Music"
+      }
+    },
+    {
+      "id": "GAME",
+      "title": {
+        "en": "Game"
+      }
+    },
+    {
+      "id": "DIRECT",
+      "title": {
+        "en": "Direct"
+      }
+    },
+    {
+      "id": "PURE DIRECT",
+      "title": {
+        "en": "Pure Direct"
+      }
+    },
+    {
+      "id": "STEREO",
+      "title": {
+        "en": "Stereo"
+      }
+    },
+    {
+      "id": "DOLBY DIGITAL",
+      "title": {
+        "en": "Dolby Surround"
+      }
+    },
+    {
+      "id": "DTS SURROUND",
+      "title": {
+        "en": "DTS Neural:X"
+      }
+    },
+    {
+      "id": "MCH STEREO",
+      "title": {
+        "en": "Multi Ch Stereo"
+      }
+    },
+    {
+      "id": "VIRTUAL",
+      "title": {
+        "en": "Virtual"
+      }
+    }
+  ]
+}

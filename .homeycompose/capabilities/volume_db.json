@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Volume"
+  },
+  "units": {
+    "en": "dB"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability_volume.svg",
+  "insights": false
+}

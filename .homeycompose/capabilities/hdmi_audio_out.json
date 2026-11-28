@@ -1,0 +1,24 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "HDMI audio out"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "AMP",
+      "title": {
+        "en": "Receiver"
+      }
+    },
+    {
+      "id": "TV",
+      "title": {
+        "en": "TV"
+      }
+    }
+  ]
+}

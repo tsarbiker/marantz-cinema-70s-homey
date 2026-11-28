@@ -1,0 +1,44 @@
+{
+  "id": "be.tsarbiker.marantzcinema",
+  "version": "1.0.0",
+  "compatibility": ">=8.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Marantz Cinema 70s"
+  },
+  "description": {
+    "en": "Control your home cinema receiver from Homey"
+  },
+  "category": [
+    "music"
+  ],
+  "tags": {
+    "en": [
+      "marantz",
+      "cinema 70s",
+      "av receiver",
+      "amplifier",
+      "home cinema",
+      "surround",
+      "heos"
+    ]
+  },
+  "brandColor": "#1E1E22",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Nicolas Remy"
+  },
+  "source": "https://github.com/tsarbiker/marantz-cinema-70s-homey",
+  "bugs": {
+    "url": "https://github.com/tsarbiker/marantz-cinema-70s-homey/issues"
+  },
+  "homepage": "https://github.com/tsarbiker/marantz-cinema-70s-homey"
+}

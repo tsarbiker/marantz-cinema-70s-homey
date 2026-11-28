@@ -1,0 +1,13 @@
+{
+  "name": "be.tsarbiker.marantzcinema",
+  "version": "1.0.0",
+  "description": "Unofficial Homey app for the Marantz Cinema 70s AV receiver",
+  "main": "app.js",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsarbiker/marantz-cinema-70s-homey.git"
+  }
+}

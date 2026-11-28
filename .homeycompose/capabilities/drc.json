@@ -1,0 +1,42 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Dynamic compression"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_settings.svg",
+  "values": [
+    {
+      "id": "AUTO",
+      "title": {
+        "en": "Auto"
+      }
+    },
+    {
+      "id": "LOW",
+      "title": {
+        "en": "Low"
+      }
+    },
+    {
+      "id": "MID",
+      "title": {
+        "en": "Medium"
+      }
+    },
+    {
+      "id": "HI",
+      "title": {
+        "en": "High"
+      }
+    },
+    {
+      "id": "OFF",
+      "title": {
+        "en": "Off"
+      }
+    }
+  ]
+}

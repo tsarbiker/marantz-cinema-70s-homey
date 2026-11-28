@@ -1,0 +1,3 @@
+Control your Marantz Cinema 70s home cinema receiver from Homey. Switch it on or off, set the volume, mute it, change the input and the sound mode, and recall your Smart Select presets, from the device or in your Flows. For example, switch to TV Audio when the TV turns on, or turn the volume down at night.
+
+The app talks directly to the receiver on your home network; nothing goes through the cloud. On the receiver, set Network > Network Control to Always On so Homey can switch it on from standby. Homey finds the receiver on your network by itself. This is an unofficial community app that is not affiliated with Marantz.

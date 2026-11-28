@@ -1,0 +1,126 @@
+{
+  "name": {
+    "en": "Cinema 70s (main zone)"
+  },
+  "class": "speaker",
+  "capabilities": [
+    "onoff",
+    "volume_set",
+    "volume_up",
+    "volume_down",
+    "volume_mute",
+    "volume_db",
+    "speaker_playing",
+    "speaker_prev",
+    "speaker_next",
+    "speaker_shuffle",
+    "speaker_repeat",
+    "speaker_track",
+    "speaker_artist",
+    "speaker_album",
+    "input_source",
+    "sound_mode",
+    "surround_mode",
+    "audio_signal",
+    "dynamic_eq",
+    "dynamic_volume",
+    "multeq",
+    "cinema_eq",
+    "loudness_management",
+    "tone_control",
+    "bass",
+    "treble",
+    "drc",
+    "audio_delay",
+    "sleep_timer",
+    "dimmer",
+    "eco_mode",
+    "auto_standby",
+    "hdmi_audio_out",
+    "tuner_station"
+  ],
+  "capabilitiesOptions": {
+    "volume_set": {
+      "title": {
+        "en": "Volume level"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "discovery": "heos",
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "find_receiver"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection"
+      },
+      "children": [
+        {
+          "id": "ip",
+          "type": "text",
+          "label": {
+            "en": "IP address"
+          },
+          "value": "",
+          "hint": {
+            "en": "Give the receiver a fixed IP address in your router so Homey can always find it."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Volume"
+      },
+      "children": [
+        {
+          "id": "max_volume_db",
+          "type": "number",
+          "label": {
+            "en": "Maximum volume"
+          },
+          "value": 0,
+          "min": -80,
+          "max": 18,
+          "step": 0.5,
+          "units": {
+            "en": "dB"
+          },
+          "hint": {
+            "en": "Homey and Flows never set the volume above this level. The volume slider spans -80 dB up to this level."
+          }
+        },
+        {
+          "id": "volume_step_db",
+          "type": "number",
+          "label": {
+            "en": "Volume up/down step"
+          },
+          "value": 1,
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "units": {
+            "en": "dB"
+          }
+        }
+      ]
+    }
+  ]
+}

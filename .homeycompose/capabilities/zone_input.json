@@ -1,0 +1,90 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Input"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/capability_input.svg",
+  "values": [
+    {
+      "id": "SOURCE",
+      "title": {
+        "en": "Same as main zone"
+      }
+    },
+    {
+      "id": "SAT/CBL",
+      "title": {
+        "en": "CBL/SAT"
+      }
+    },
+    {
+      "id": "BD",
+      "title": {
+        "en": "Blu-ray"
+      }
+    },
+    {
+      "id": "GAME",
+      "title": {
+        "en": "Game"
+      }
+    },
+    {
+      "id": "MPLAY",
+      "title": {
+        "en": "Media Player"
+      }
+    },
+    {
+      "id": "TV",
+      "title": {
+        "en": "TV Audio"
+      }
+    },
+    {
+      "id": "AUX1",
+      "title": {
+        "en": "AUX 1"
+      }
+    },
+    {
+      "id": "AUX2",
+      "title": {
+        "en": "AUX 2"
+      }
+    },
+    {
+      "id": "PHONO",
+      "title": {
+        "en": "Phono"
+      }
+    },
+    {
+      "id": "CD",
+      "title": {
+        "en": "CD"
+      }
+    },
+    {
+      "id": "TUNER",
+      "title": {
+        "en": "Tuner"
+      }
+    },
+    {
+      "id": "NET",
+      "title": {
+        "en": "HEOS Music"
+      }
+    },
+    {
+      "id": "BT",
+      "title": {
+        "en": "Bluetooth"
+      }
+    }
+  ]
+}

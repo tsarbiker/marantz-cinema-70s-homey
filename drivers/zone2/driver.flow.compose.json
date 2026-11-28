@@ -1,0 +1,121 @@
+{
+  "triggers": [],
+  "actions": [
+    {
+      "id": "zone2_set_input",
+      "title": {
+        "en": "Switch zone 2 input"
+      },
+      "titleFormatted": {
+        "en": "Switch zone 2 input to [[input]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "input",
+          "values": [
+            {
+              "id": "SOURCE",
+              "label": {
+                "en": "Same as main zone"
+              }
+            },
+            {
+              "id": "SAT/CBL",
+              "label": {
+                "en": "CBL/SAT"
+              }
+            },
+            {
+              "id": "BD",
+              "label": {
+                "en": "Blu-ray"
+              }
+            },
+            {
+              "id": "GAME",
+              "label": {
+                "en": "Game"
+              }
+            },
+            {
+              "id": "MPLAY",
+              "label": {
+                "en": "Media Player"
+              }
+            },
+            {
+              "id": "TV",
+              "label": {
+                "en": "TV Audio"
+              }
+            },
+            {
+              "id": "AUX1",
+              "label": {
+                "en": "AUX 1"
+              }
+            },
+            {
+              "id": "AUX2",
+              "label": {
+                "en": "AUX 2"
+              }
+            },
+            {
+              "id": "PHONO",
+              "label": {
+                "en": "Phono"
+              }
+            },
+            {
+              "id": "CD",
+              "label": {
+                "en": "CD"
+              }
+            },
+            {
+              "id": "TUNER",
+              "label": {
+                "en": "Tuner"
+              }
+            },
+            {
+              "id": "NET",
+              "label": {
+                "en": "HEOS Music"
+              }
+            },
+            {
+              "id": "BT",
+              "label": {
+                "en": "Bluetooth"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone2_set_volume_db",
+      "title": {
+        "en": "Set zone 2 volume in dB"
+      },
+      "titleFormatted": {
+        "en": "Set zone 2 volume to [[volume]] dB"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "volume",
+          "min": -80,
+          "max": 18,
+          "step": 1,
+          "placeholder": {
+            "en": "-30"
+          }
+        }
+      ]
+    }
+  ]
+}
