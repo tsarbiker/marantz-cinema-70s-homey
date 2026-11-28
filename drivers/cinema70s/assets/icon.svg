@@ -1,21 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
-  <!-- Marantz CINEMA 70s, front: side wings, input and volume knobs, round display, buttons, feet -->
+  <!-- Marantz CINEMA 70s, front view, drawn to the proportions of the real unit -->
   <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="30" y="340" width="900" height="250" rx="24" stroke-width="24"/>
-    <path d="M178 340 V590 M782 340 V590" stroke-width="16"/>
-    <circle cx="104" cy="465" r="26" stroke-width="12"/>
-    <path d="M104 448 V468" stroke-width="10"/>
-    <circle cx="856" cy="465" r="24" stroke-width="12"/>
-    <circle cx="272" cy="450" r="62" stroke-width="18"/>
-    <circle cx="272" cy="450" r="34" stroke-width="8"/>
-    <circle cx="688" cy="450" r="62" stroke-width="18"/>
-    <circle cx="688" cy="450" r="34" stroke-width="8"/>
-    <circle cx="480" cy="450" r="64" stroke-width="18"/>
-    <path d="M450 442 H510 M462 464 H498" stroke-width="10"/>
-    <path d="M118 590 V614 H232 V590 M728 590 V614 H842 V590" stroke-width="16"/>
+    <rect x="20.0" y="376.0" width="920.0" height="188.9" rx="16" stroke-width="18"/>
+    <path d="M142.5 376.0 V564.9 M817.5 376.0 V564.9" stroke-width="12"/>
+    <circle cx="93.8" cy="472.1" r="14.9" stroke-width="8"/>
+    <path d="M93.8 463.1 V473.1" stroke-width="6"/>
+    <circle cx="866.2" cy="472.1" r="14.2" stroke-width="8"/>
+    <circle cx="212.3" cy="461.3" r="43.3" stroke-width="14"/>
+    <circle cx="747.7" cy="461.3" r="43.3" stroke-width="14"/>
+    <circle cx="479.7" cy="459.3" r="49.4" stroke-width="14"/>
+    <path d="M461.7 454.3 H497.7 M468.7 468.3 H490.7" stroke-width="6"/>
+    <rect x="700.4" y="533.7" width="26.4" height="12.2" rx="2" stroke-width="5"/>
+    <path d="M101.2 564.9 V583.8 H219.7 V564.9 M743.0 564.9 V583.8 H862.1 V564.9" stroke-width="12"/>
   </g>
   <g fill="#000">
-    <circle cx="352" cy="545" r="10"/><circle cx="388" cy="545" r="10"/><circle cx="424" cy="545" r="10"/>
-    <circle cx="536" cy="545" r="10"/><circle cx="572" cy="545" r="10"/><circle cx="608" cy="545" r="10"/>
+    <circle cx="292.8" cy="539.8" r="8.8"/>
+    <circle cx="335.5" cy="539.8" r="8.8"/>
+    <circle cx="377.4" cy="539.8" r="8.8"/>
+    <circle cx="419.4" cy="539.8" r="8.8"/>
+    <circle cx="540.6" cy="539.8" r="8.8"/>
+    <circle cx="580.5" cy="539.8" r="8.8"/>
+    <circle cx="622.5" cy="539.8" r="8.8"/>
+    <circle cx="664.5" cy="539.8" r="8.8"/>
+    <circle cx="245.4" cy="540.5" r="6.1"/>
   </g>
 </svg>
