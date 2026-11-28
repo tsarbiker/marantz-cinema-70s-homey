@@ -4,5 +4,8 @@
   },
   "1.1.0": {
     "en": "Easier pairing: only Cinema 70s receivers are listed, with a clear message when the receiver is already added."
+  },
+  "1.1.1": {
+    "en": "The Cinema 70s device icon now matches the receiver's real proportions."
   }
 }
